@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信任粒子计算器 v0.1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>信任粒子计算器 v0.1</h1>
+        <p>验证信任粒子核心算法：v_i = α · log(1 + 金额) · (1 + β · 评价分数) · (1 + γ · 验证次数)</p>
+        
+        <div class="tabs">
+            <button id="tab-single" class="active">单粒子计算</button>
+            <button id="tab-aggregate">聚合计算</button>
+        </div>
+        
+        <div id="single-calculator" class="calculator-panel active">
+            <h2>单粒子计算</h2>
+            <div class="input-group">
+                <label for="amount">交互金额:</label>
+                <input type="number" id="amount" value="100" min="0" step="1">
+            </div>
+            <div class="input-group">
+                <label for="rating">评价分数 (0-5):</label>
+                <input type="number" id="rating" value="4" min="0" max="5" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="verifications">验证次数:</label>
+                <input type="number" id="verifications" value="3" min="0" step="1">
+            </div>
+            <button id="calculate-single">计算基础量</button>
+            <div id="single-result" class="result"></div>
+        </div>
+        
+        <div id="aggregate-calculator" class="calculator-panel">
+            <h2>聚合计算</h2>
+            <div id="interactions-list">
+                <h3>交互记录</h3>
+                <div class="interaction-item">
+                    <div class="input-group">
+                        <label>金额:</label>
+                        <input type="number" class="amount" value="100" min="0" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>评分:</label>
+                        <input type="number" class="rating" value="4" min="0" max="5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>验证:</label>
+                        <input type="number" class="verifications" value="3" min="0" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>天数前:</label>
+                        <input type="number" class="days-ago" value="0" min="0" step="1">
+                    </div>
+                </div>
+            </div>
+            <button id="add-interaction">添加交互</button>
+            <button id="calculate-aggregate">计算聚合信任值</button>
+            <div id="aggregate-result" class="result"></div>
+            <canvas id="decay-chart" width="400" height="200"></canvas>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
